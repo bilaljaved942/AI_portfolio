@@ -36,7 +36,7 @@
     $('#sh').setAttribute('transform', `rotate(${s * 6} 35 35)`);
     const t = `${pad2(h)}:${pad2(m)}`;
     $('#time').textContent = `${t} PKT · GMT+5`;
-    $('#status').textContent = `AVAILABLE FOR WORK · ${P.city.toUpperCase()} · ${t}`;
+    $('#status').innerHTML = `AVAILABLE FOR WORK<span class="st-city"> · ${esc(P.city.toUpperCase())}</span> · ${t}`;
   };
   tick(); setInterval(tick, 1000);
 
@@ -211,7 +211,7 @@
     </article>`).join('');
 
   const gallery = $('#gallery'), fill = $('#g-fill'), count = $('#g-count');
-  const wide = matchMedia('(min-width: 901px)');
+  const wide = matchMedia('(min-width: 901px) and (min-height: 601px)');
   let maxX = 0;
   const move = () => {
     if (!wide.matches) return;
@@ -228,6 +228,7 @@
     move();
   };
   addEventListener('resize', size);
+  wide.addEventListener?.('change', size);
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(size);
   size();
 
@@ -274,6 +275,37 @@
   const close = () => { links.classList.toggle('open', false); menu.setAttribute('aria-expanded', 'false'); menu.textContent = 'Menu'; };
   menu.addEventListener('click', () => { const o = links.classList.toggle('open'); menu.setAttribute('aria-expanded', String(o)); menu.textContent = o ? 'Close' : 'Menu'; });
   links.addEventListener('click', e => { if (e.target.closest('a')) close(); });
+
+  /* ---------- Smooth glide to sections ---------- */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const ease = t => t < .5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2; // ease-in-out quart: slow start, fast middle, soft landing
+  let glideId = 0;
+  const glide = y => {
+    const from = scrollY, dist = y - from;
+    if (reduce.matches || Math.abs(dist) < 2) { scrollTo(0, y); return; }
+    const dur = Math.min(1700, Math.max(900, 700 + Math.abs(dist) / 6));
+    const id = ++glideId, t0 = performance.now();
+    const step = now => {
+      if (id !== glideId) return;
+      const t = Math.min(1, (now - t0) / dur);
+      scrollTo(0, from + dist * ease(t));
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => { glideId++; }, { passive: true }));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    const id = a.getAttribute('href').slice(1);
+    const el = id === 'top' || !id ? null : document.getElementById(id);
+    if (id && id !== 'top' && !el) return;
+    e.preventDefault();
+    const y = el ? el.getBoundingClientRect().top + scrollY : 0;
+    setTimeout(() => glide(Math.min(y, document.documentElement.scrollHeight - innerHeight)), 120);
+    history.pushState(null, '', `#${id || 'top'}`);
+    if (el && id === 'main') el.focus?.();
+  });
   if ('IntersectionObserver' in window) {
     const map = new Map($$('.links a').map(a => [a.getAttribute('href').slice(1), a]));
     const so = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { $$('.links a').forEach(a => a.classList.toggle('on', false)); map.get(en.target.id)?.classList.add('on'); } }), { rootMargin: '-45% 0px -50% 0px' });
