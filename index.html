@@ -1,340 +1,129 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Bilal Javed — AI Engineer building practical, production-ready intelligent systems." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bilal Javed — AI Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Bilal Javed, AI Engineer in Islamabad. Multi-agent systems, computer vision and voice agents.">
+  <meta name="theme-color" content="#f3f2ee">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/Bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="content.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Site Header -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Bilal Javed Home">
-        <span class="brand-sparkle">✦</span>
-        <span>Bilal Javed</span>
-      </a>
-
-      <!-- Desktop Navigation -->
-      <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="#top">Home</a>
-        <a href="#workflows">Workflows</a>
-        <a href="#playground">LLM Sandbox</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#toolkit">Toolkit</a>
-        
-        <button class="theme-toggle-btn" aria-label="Toggle theme mode">
-          <span class="theme-icon">🌙</span>
-          <span class="theme-text">Night mode</span>
-        </button>
-      </nav>
-
-      <!-- Mobile Menu Button -->
-      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu">
-        ☰
-      </button>
-    </div>
-
-    <!-- Mobile Dropdown Navigation Drawer -->
-    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
-      <a href="#top" class="mobile-link">Home</a>
-      <a href="#workflows" class="mobile-link">Workflows</a>
-      <a href="#playground" class="mobile-link">LLM Sandbox</a>
-      <a href="#projects" class="mobile-link">Projects</a>
-      <a href="#experience" class="mobile-link">Experience</a>
-      <a href="#toolkit" class="mobile-link">Toolkit</a>
-      <button class="theme-toggle-btn" style="align-self: flex-start; margin-top: 8px;">
-        <span class="theme-icon">🌙</span>
-        <span class="theme-text">Night mode</span>
-      </button>
-    </div>
+  <header class="nav" id="nav">
+    <a class="logo" href="#top">bilaljaved<span>.</span></a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="chip-btn nav-cta" href="#contact">Let’s talk <span class="dot"></span></a>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
   </header>
 
-  <main id="top">
-    <!-- Hero Section (Matching Reference Screenshot) -->
-    <section class="container hero">
-      <h1>Hello, I'm Bilal Javed</h1>
-      <p class="intro">
-        An outcome-driven AI Engineer building practical, production-ready intelligent systems across LLMs, computer vision, and multi-agent workflows.
-      </p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">
-          <span>Explore Projects →</span>
-        </a>
-        <a href="#playground" class="btn btn-secondary">
-          <span>Try AI Sandbox →</span>
-        </a>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-meta mono">
+        <span>(AI ENGINEER)</span>
+        <span class="live-wrap"><span class="live"></span><span id="status"></span></span>
       </div>
-    </section>
-
-    <!-- Section 1: AI System Workflows -->
-    <section class="section" id="workflows">
-      <div class="container">
-        <div class="section-head">
-          <h2>Interactive AI Workflows & Pipelines</h2>
-          <p>Click any workflow step to inspect real-time JSON payload schemas and agent execution states.</p>
-        </div>
-
-        <div class="workflow-card">
-          <div class="wf-selector">
-            <button class="wf-tab active" data-wf="prescription">
-              <span>⚕️ Clinical Prescription AI</span>
-            </button>
-            <button class="wf-tab" data-wf="shoplifting">
-              <span>📹 Shoplifting CV Detection</span>
-            </button>
-            <button class="wf-tab" data-wf="refund">
-              <span>🔄 Return & Refund Agent</span>
-            </button>
-          </div>
-
-          <div class="wf-grid">
-            <div class="wf-pipeline" id="wf-pipeline">
-              <!-- Rendered dynamically via JavaScript -->
-            </div>
-
-            <div class="wf-json-card">
-              <div class="json-head">STEP JSON PAYLOAD SCHEMA</div>
-              <pre class="json-body" id="json-body">Select a step to inspect payload...</pre>
-            </div>
-          </div>
+      <h1 class="hero-title" aria-label="I build AI that does real work">
+        <span class="line" aria-hidden="true"><span class="w"><span>I build AI</span></span>
+          <span class="pills"><span class="pill">AGENTS</span><span class="pill">VISION</span><span class="pill">VOICE</span></span></span>
+        <span class="line" aria-hidden="true"><span class="w"><span>that does</span></span></span>
+        <span class="line" aria-hidden="true"><span class="w"><span class="acc">real work.</span></span></span>
+      </h1>
+      <div class="hero-foot">
+        <div class="marquee">
+          <span class="marquee-label mono">WORKED<br>WITH</span>
+          <div class="marquee-track"><div class="marquee-row" id="marquee"></div></div>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: LLM Live Streaming Playground -->
-    <section class="section" id="playground">
-      <div class="container">
-        <div class="section-head">
-          <h2>Live LLM Text Streaming Playground</h2>
-          <p>Test system prompts and observe live simulated LLM streaming text generation.</p>
-        </div>
-
-        <div class="playground-card">
-          <div class="pg-controls">
-            <label class="font-mono" style="font-size: 12px; color: var(--text-muted);">1. SELECT PROMPT TASK</label>
-            <div class="pg-presets">
-              <button class="pg-preset-btn active" data-pg="pg-1">
-                <span class="preset-title">Clinical Prescription Parsing</span>
-                <span class="preset-desc">Gemini 1.5 Vision + Multi-Agent Safety Check</span>
-              </button>
-              <button class="pg-preset-btn" data-pg="pg-2">
-                <span class="preset-title">Autonomous Return Resolution</span>
-                <span class="preset-desc">n8n Workflow + Policy Reasoning LLM</span>
-              </button>
-              <button class="pg-preset-btn" data-pg="pg-3">
-                <span class="preset-title">Surveillance Concealment Detection</span>
-                <span class="preset-desc">YOLOv8 + X3D 3D-CNN Video Stream</span>
-              </button>
-            </div>
-
-            <label class="font-mono" style="font-size: 12px; color: var(--text-muted);">2. SYSTEM PROMPT</label>
-            <input type="text" id="pg-input-prompt" class="pg-input" value="Parse prescription scan and check drug interaction safety." />
-
-            <button class="btn btn-primary" id="pg-run-btn" style="justify-content: center;">
-              <span>Generate Live Stream →</span>
-            </button>
-          </div>
-
-          <div class="pg-output">
-            <div class="pg-output-head">
-              <span>MODEL: GEMINI 1.5 PRO FLASH</span>
-              <span style="color: #38bdf8;">SPEED: ~84 t/s</span>
-            </div>
-            <pre class="pg-stream-text" id="pg-stream-text">Click 'Generate Live Stream →' to test response streaming...</pre>
-          </div>
+    <section class="work" id="work">
+      <div class="work-head">
+        <span class="pill">SELECTED <b>•</b> WORK</span>
+        <h2 class="mega">Featured projects<sup id="work-count"></sup></h2>
+      </div>
+      <div class="gallery" id="gallery">
+        <div class="g-sticky">
+          <div class="g-track" id="track"></div>
+          <div class="g-bar mono"><span id="g-count">01 / 04</span><span class="g-line"><span id="g-fill"></span></span><span class="g-hint">SCROLL →</span></div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Selected Projects -->
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section-head">
-          <h2>Selected Engineering Projects</h2>
-          <p>Production-grade AI solutions spanning computer vision, agentic automation, and clinical intelligence.</p>
+    <section class="exp" id="experience">
+      <div class="sec-head">
+        <span class="pill">THE <b>•</b> JOURNEY</span>
+        <h2 class="mega">Experience<sup id="exp-count"></sup></h2>
+      </div>
+      <div class="stack" id="stack"></div>
+    </section>
+
+    <section class="agent-sec">
+      <div class="agent-copy">
+        <span class="pill">INSIDE <b>•</b> AN AGENT</span>
+        <h2 class="big-left">Plain English in.<br><span class="acc">Clean data out.</span></h2>
+        <p class="agent-note">How the agents I build at ATS work: rules from a request, code in a sandbox, then checks and self-repair until every row passes.</p>
+      </div>
+      <figure class="agent" aria-label="Animated example of a multi-agent pipeline">
+        <div class="agent-top mono"><span class="dots3"><i></i><i></i><i></i></span>agent-run <b id="run-id">#0001</b><span class="agent-state" id="agent-state">running</span></div>
+        <div class="flow" id="flow">
+          <div class="node"><small>01</small>Request</div>
+          <div class="node"><small>02</small>Rules</div>
+          <div class="node"><small>03</small>Code</div>
+          <div class="node"><small>04</small>Validate</div>
+          <div class="node"><small>05</small>Dataset</div>
         </div>
+        <ol class="log mono" id="log"></ol>
+      </figure>
+    </section>
 
-        <div class="projects-grid">
-          <!-- Project 1 -->
-          <article class="project-card">
-            <div class="project-meta">
-              <span>01 / COMPUTER VISION</span>
-              <span>FASTAPI + POSTGRES</span>
-            </div>
-            <h3 class="project-title">Student Engagement Analytics</h3>
-            <p class="project-desc">Real-time computer vision system using YOLO and CNNs to analyze classroom attention, head pose, and engagement metrics stored in PostgreSQL and visualized on Power BI.</p>
-            <div class="tags">
-              <span class="tag-item">YOLO</span>
-              <span class="tag-item">CNN</span>
-              <span class="tag-item">FastAPI</span>
-              <span class="tag-item">PostgreSQL</span>
-              <span class="tag-item">Power BI</span>
-            </div>
-            <a href="https://github.com/bilaljaved942/FYP-1" target="_blank" rel="noreferrer" class="github-link">
-              <span>View Repository on GitHub</span>
-              <span>→</span>
-            </a>
-          </article>
-
-          <!-- Project 2 -->
-          <article class="project-card">
-            <div class="project-meta">
-              <span>02 / AGENTIC AI</span>
-              <span>GEMINI + TTS</span>
-            </div>
-            <h3 class="project-title">Clinical Prescription Intelligence</h3>
-            <p class="project-desc">Multi-Agent AI system leveraging Gemini LLM vision to parse medical prescriptions, validate drug contraindications, and generate translated Urdu audio instructions for patients.</p>
-            <div class="tags">
-              <span class="tag-item">Gemini LLM</span>
-              <span class="tag-item">Multi-Agent</span>
-              <span class="tag-item">FastAPI</span>
-              <span class="tag-item">gTTS</span>
-            </div>
-            <a href="https://github.com/bilaljaved942/NLP_Assignment3" target="_blank" rel="noreferrer" class="github-link">
-              <span>View Repository on GitHub</span>
-              <span>→</span>
-            </a>
-          </article>
-
-          <!-- Project 3 -->
-          <article class="project-card">
-            <div class="project-meta">
-              <span>03 / AI AUTOMATION</span>
-              <span>N8N + OPENAI</span>
-            </div>
-            <h3 class="project-title">Return & Refund Automation</h3>
-            <p class="project-desc">Autonomous customer return resolution system combining n8n workflows, LLM policy reasoning (OpenAI/Gemini), and FastAPI backend tools to automatically process valid refunds.</p>
-            <div class="tags">
-              <span class="tag-item">n8n</span>
-              <span class="tag-item">OpenAI</span>
-              <span class="tag-item">Gemini</span>
-              <span class="tag-item">FastAPI</span>
-            </div>
-            <a href="https://github.com/bilaljaved942/return-refund_automation" target="_blank" rel="noreferrer" class="github-link">
-              <span>View Repository on GitHub</span>
-              <span>→</span>
-            </a>
-          </article>
-
-          <!-- Project 4 -->
-          <article class="project-card">
-            <div class="project-meta">
-              <span>04 / VIDEO ANALYTICS</span>
-              <span>YOLO + X3D CNN</span>
-            </div>
-            <h3 class="project-title">Shoplifting Detection System</h3>
-            <p class="project-desc">Real-time video analytics platform utilizing YOLO for person/object tracking and X3D 3D-Convolutional networks for detecting suspicious concealment gestures in surveillance feeds.</p>
-            <div class="tags">
-              <span class="tag-item">PyTorch</span>
-              <span class="tag-item">YOLO</span>
-              <span class="tag-item">X3D</span>
-              <span class="tag-item">OpenCV</span>
-            </div>
-            <a href="https://github.com/bilaljaved942/Shoplifting_detection" target="_blank" rel="noreferrer" class="github-link">
-              <span>View Repository on GitHub</span>
-              <span>→</span>
-            </a>
-          </article>
-        </div>
+    <section class="skills" id="skills">
+      <div class="sec-head">
+        <span class="pill">TOOLKIT</span>
+        <h2 class="mega">Skills &amp; Tools</h2>
+      </div>
+      <div class="type-list" id="type-list"></div>
+      <div class="edu-wrap">
+        <h3 class="edu-title">Education &amp; certificates</h3>
+        <ul class="edu" id="edu"></ul>
       </div>
     </section>
 
-    <!-- Section 4: Experience -->
-    <section class="section" id="experience">
-      <div class="container">
-        <div class="section-head">
-          <h2>Professional Experience</h2>
-          <p>Practical engineering roles built across fast-paced production environments.</p>
+    <footer class="footer" id="contact">
+      <div class="foot-grid">
+        <div class="foot-cta">
+          <h2 class="cta-title">Got an AI idea?<br>Let’s build it <a class="chip-btn big" id="cta-mail"><span class="avatar" aria-hidden="true">BJ</span>Get in touch</a></h2>
+          <p class="foot-label">Prefer email?</p>
+          <div class="email-line"><a id="email-link"></a><button class="copy mono" id="copy" type="button">COPY</button><span class="copied mono" id="copied" role="status"></span></div>
         </div>
-
-        <div class="timeline">
-          <article class="timeline-item">
-            <div class="timeline-head">
-              <h3 class="role">Junior AI Engineer</h3>
-              <span class="dates">DEC 2025 — APR 2026</span>
-            </div>
-            <div class="company">AnnovaSol · Islamabad, Pakistan</div>
-            <p class="timeline-desc">
-              • Engineered AI voice and automation solutions utilizing Vapi, Twilio, and FastAPI backends for automated appointment scheduling.<br />
-              • Designed reusable multi-agent workflows and vendor integrations to connect LLM reasoning with real-time operational database systems.
-            </p>
-          </article>
-
-          <article class="timeline-item">
-            <div class="timeline-head">
-              <h3 class="role">AI Intern</h3>
-              <span class="dates">JUN 2025 — AUG 2025</span>
-            </div>
-            <div class="company">VisionX · Islamabad, Pakistan</div>
-            <p class="timeline-desc">
-              • Developed deep learning vision models for retail surveillance, shoplifting action recognition, and pneumonia detection in medical chest X-rays.<br />
-              • Optimized OpenCV and YOLO inference pipelines for high-throughput GPU execution.
-            </p>
-          </article>
+        <div class="foot-col">
+          <span class="pill sm">BASED IN</span>
+          <svg class="clock" viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="34" fill="#e4e3de"/><g id="ticks"></g><line id="hh" x1="35" y1="35" x2="35" y2="19" stroke="#55544f" stroke-width="2.6" stroke-linecap="round"/><line id="mh" x1="35" y1="35" x2="35" y2="11" stroke="#55544f" stroke-width="1.8" stroke-linecap="round"/><line id="sh" x1="35" y1="40" x2="35" y2="9" stroke="#0a8f5c" stroke-width="1.2" stroke-linecap="round"/><circle cx="35" cy="35" r="3" fill="#0a8f5c"/></svg>
+          <p class="place" id="place"></p>
+          <p class="time" id="time"></p>
+        </div>
+        <div class="foot-col">
+          <span class="pill sm">ELSEWHERE</span>
+          <ul class="foot-links" id="socials"></ul>
         </div>
       </div>
-    </section>
-
-    <!-- Section 5: Toolkit -->
-    <section class="section" id="toolkit">
-      <div class="container">
-        <div class="section-head">
-          <h2>Tools & Technologies</h2>
-          <p>Core stack and frameworks I work with to design and deploy AI systems.</p>
-        </div>
-
-        <div class="toolkit-grid">
-          <div class="tool-chip"><span class="tool-icon">🐍</span><span class="tool-name">Python</span></div>
-          <div class="tool-chip"><span class="tool-icon">✨</span><span class="tool-name">Gemini API</span></div>
-          <div class="tool-chip"><span class="tool-icon">🧠</span><span class="tool-name">OpenAI GPT-4o</span></div>
-          <div class="tool-chip"><span class="tool-icon">🤖</span><span class="tool-name">LangChain</span></div>
-          <div class="tool-chip"><span class="tool-icon">🎯</span><span class="tool-name">YOLOv8</span></div>
-          <div class="tool-chip"><span class="tool-icon">📷</span><span class="tool-name">OpenCV</span></div>
-          <div class="tool-chip"><span class="tool-icon">🔥</span><span class="tool-name">PyTorch</span></div>
-          <div class="tool-chip"><span class="tool-icon">⚡</span><span class="tool-name">FastAPI</span></div>
-          <div class="tool-chip"><span class="tool-icon">🔄</span><span class="tool-name">n8n Automation</span></div>
-          <div class="tool-chip"><span class="tool-icon">🐳</span><span class="tool-name">Docker</span></div>
-          <div class="tool-chip"><span class="tool-icon">🐘</span><span class="tool-name">PostgreSQL</span></div>
-          <div class="tool-chip"><span class="tool-icon">☁️</span><span class="tool-name">AWS</span></div>
-          <div class="tool-chip"><span class="tool-icon">📚</span><span class="tool-name">RAG Pipelines</span></div>
-          <div class="tool-chip"><span class="tool-icon">⚙️</span><span class="tool-name">GitHub Actions</span></div>
-          <div class="tool-chip"><span class="tool-icon">🎙️</span><span class="tool-name">Vapi Voice</span></div>
-          <div class="tool-chip"><span class="tool-icon">📞</span><span class="tool-name">Twilio API</span></div>
-        </div>
+      <div class="wordmark" aria-hidden="true">bilaljaved<span>.</span></div>
+      <div class="foot-bottom">
+        <span id="copyright"></span>
+        <span>AI Engineer <span class="sep">/</span> Islamabad</span>
+        <a href="#top">Back to top ↑</a>
       </div>
-    </section>
-
-    <!-- Section 6: Contact -->
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="contact-card">
-          <h2>Have an AI Problem Worth Solving?</h2>
-          <p>Whether you're building multi-agent systems, real-time computer vision pipelines, or automated AI workflows.</p>
-
-          <a href="mailto:bilal.javed942@gmail.com" class="email-link">
-            <span>bilal.javed942@gmail.com →</span>
-          </a>
-
-          <div class="footer-bottom">
-            <span>© 2026 BILAL JAVED · AI ENGINEER</span>
-            <div class="footer-links">
-              <a href="https://github.com/bilaljaved942" target="_blank" rel="noreferrer">GitHub</a>
-              <a href="mailto:bilal.javed942@gmail.com">Email</a>
-              <a href="#top">Back to Top ↑</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    </footer>
   </main>
-
-  <script src="script.js"></script>
 </body>
 </html>
